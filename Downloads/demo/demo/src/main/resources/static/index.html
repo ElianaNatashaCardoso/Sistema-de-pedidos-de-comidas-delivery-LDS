@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALQUIMIA 🔮</title>
+    <style>
+        /* Estilos */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a0933 0%, #3b1466 50%, #120324 100%);
+            color: #f1e4ff;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* NAVBAR INTEGRADO ALQUIMIA */
+        .navbar {
+            width: 100%;
+            background: rgba(26, 9, 51, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #7b2cbf;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            box-sizing: border-box;
+        }
+
+        .nav-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .nav-logo .title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #d199ff;
+            text-shadow: 0 0 10px #9d4edd;
+            letter-spacing: 2px;
+        }
+
+        .nav-logo .subtitle-logo {
+            font-size: 0.8rem;
+            color: #b392ac;
+            font-style: italic;
+            margin-top: -3px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: #e0aaff;
+            border: 2px solid transparent;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            color: #ffffff;
+            background: #7b2cbf;
+            border-color: #e0aaff;
+            box-shadow: 0 0 15px #9d4edd;
+        }
+
+        .content-section {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+            box-sizing: border-box;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+       @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section:not(.hidden) {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        h1 {
+            color: #d199ff;
+            text-shadow: 0 0 15px #9d4edd, 0 0 30px #9d4edd;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        p.subtitle {
+            color: #b392ac;
+            font-style: italic;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* DISEÑO DE TARJETAS CON FOTOS (Sección Comidas) */
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+       .card-comida {
+            background: rgba(255, 255, 255, 0.03); 
+            backdrop-filter: blur(8px); 
+            -webkit-backdrop-filter: blur(8px); 
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-comida:hover {
+            transform: translateY(-5px);
+            border-color: #e0aaff;
+            box-shadow: 0 10px 25px rgba(157, 78, 221, 0.3), 0 0 10px rgba(224, 170, 255, 0.2);
+        }
+
+        .img-comida {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(157, 78, 221, 0.2);
+        }
+
+        .info-comida {
+            padding: 20px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .info-comida h3 {
+            margin: 5px 0;
+            color: #fff;
+            font-size: 1.4rem;
+        }
+
+        .category {
+            align-self: center;
+            background: #5a189a;
+            color: #e0aaff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: #e0aaff;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        /* SECCIÓN PEDIDOS (Panel Strategy) */
+        .strategy-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-end;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .selector-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .selector-group label {
+            font-size: 0.85rem;
+            color: #e0aaff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        select {
+            background: #240947;
+            color: #f1e4ff;
+            border: 1px solid #7b2cbf;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            outline: none;
+            min-width: 200px;
+        }
+
+        .btn-magico {
+            background: linear-gradient(45deg, #5a189a, #7b2cbf);
+            color: white;
+            border: none;
+            padding: 11px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .btn-magico:hover {
+            background: linear-gradient(45deg, #9d4edd, #e0aaff);
+            color: #1a0933;
+            box-shadow: 0 0 15px #e0aaff;
+        }
+
+        /* TABLA DE CLIENTES */
+        .tabla-clientes {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(157, 78, 221, 0.3);
+        }
+
+        .tabla-clientes th {
+            background-color: #5a189a;
+            color: #ffffff;
+            padding: 15px;
+            text-align: left;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .tabla-clientes td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(157, 78, 221, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">
+            <span class="title">ALQUIMIA 🔮</span>
+            <span class="subtitle-logo">Gestión Mística de Delivery</span>
+        </div>
+        <div class="nav-buttons">
+            <button id="btn-comidas" class="nav-btn active" onclick="cambiarSeccion('comidas')">🍲 Nuestras Comidas</button>
+            <button id="btn-pedidos" class="nav-btn" onclick="cambiarSeccion('pedidos')">🏍️ Simular Pedidos</button>
+            <button id="btn-clientes" class="nav-btn" onclick="cambiarSeccion('clientes')">👤 Clientes</button>
+        </div>
+    </nav>
+
+    <div id="seccion-comidas" class="content-section">
+        <h1>✨ Menú Mágico ✨</h1>
+        <p class="subtitle">Platos encantados directos a tu mesa</p>
+        <div class="menu-container" id="contenedor-fotos-comidas">
+            </div>
+    </div>
+
+    <div id="seccion-pedidos" class="content-section hidden">
+        <h1>🏍️ Panel de Despacho Dinámico </h1>
+        <p class="subtitle">Invoca a tus antojos magicos</p>
+        
+        <div class="strategy-panel">
+            <div class="selector-group">
+                <label>Seleccionar Plato</label>
+                <select id="select-comida-strategy">
+                    </select>
+            </div>
+            <div class="selector-group">
+                <label>Método de Entrega</label>
+                <select id="select-delivery">
+                    <option value="retiro">Retiro en el local 🏪</option>
+                    <option value="moto">Envío a domicilio (Moto) 🏍️</option>
+                </select>
+            </div>
+            <div class="selector-group">
+                <label>Método de Pago</label>
+                <select id="select-pago">
+                    <option value="efectivo">Efectivo 💵</option>
+                    <option value="tarjeta">Tarjeta 💳</option>
+                </select>
+            </div>
+            <button class="btn-magico" onclick="procesarPedidoStrategy()">Lanzar Hechizo de Pedido</button>
+        </div>
+    </div>
+
+    <div id="seccion-clientes" class="content-section hidden">
+        <h1>🔮 Alquimistas 🔮</h1>
+        <p class="subtitle">Comensales</p>
+        <table class="tabla-clientes">
+            <thead>
+                <tr><th>ID</th><th>Nombre</th><th>Dirección</th><th>Teléfono</th></tr>
+            </thead>
+            <tbody id="lista-clientes-body"></tbody>
+        </table>
+    </div>
+
+    <script>
+        // Mapeo 
+       function obtenerFotoComida(nombre) {
+            const n = nombre.toLowerCase();
+            if(n.includes("lasa")) return "lasana.jpg";
+            if(n.includes("mila") || n.includes("seitan")) return "milanesa de seitan.jpg";
+            if(n.includes("empa")) return "empanadas.jpg";
+            if(n.includes("papa") || n.includes("napolitana") || n.includes("pizz")) return "pizza napolitana.jpg";
+            if (n.includes("felices") || n.includes("cane")) return "canelones.jpg";
+            return "https://via.placeholder.com/300x180/240947/ffffff?text=Comida+Mágica";
+        }
+        // Cambiar entre secciones del Navbar
+        function cambiarSeccion(seccion) {
+            document.getElementById('seccion-comidas').classList.add('hidden');
+            document.getElementById('seccion-pedidos').classList.add('hidden');
+            document.getElementById('seccion-clientes').classList.add('hidden');
+            
+            document.getElementById('btn-comidas').classList.remove('active');
+            document.getElementById('btn-pedidos').classList.remove('active');
+            document.getElementById('btn-clientes').classList.remove('active');
+
+            if(seccion === 'comidas') {
+                document.getElementById('seccion-comidas').classList.remove('hidden');
+                document.getElementById('btn-comidas').classList.add('active');
+                cargarSeccionComidas();
+            } else if(seccion === 'pedidos') {
+                document.getElementById('seccion-pedidos').classList.remove('hidden');
+                document.getElementById('btn-pedidos').classList.add('active');
+                cargarOpcionesComidasStrategy();
+            } else {
+                document.getElementById('seccion-clientes').classList.remove('hidden');
+                document.getElementById('btn-clientes').classList.add('active');
+                cargarSeccionClientes();
+            }
+        }
+
+        // Carga la sección de comidas con sus respectivas imágenes
+        async function cargarSeccionComidas() {
+            const contenedor = document.getElementById('contenedor-fotos-comidas');
+            contenedor.innerHTML = "<p>Invocando platillos...</p>";
+            try {
+                const r = await fetch('http://localhost:8080/comidas');
+                const comidas = await r.json();
+                contenedor.innerHTML = "";
+                comidas.forEach(c => {
+                    const div = document.createElement('div');
+                    div.classList.add('card-comida');
+                    div.innerHTML = `
+                        <img src="${obtenerFotoComida(c.nombre)}" class="img-comida" alt="${c.nombre}">
+                        <div class="info-comida">
+                            <span class="category">${c.categoria || 'Hechizo'}</span>
+                            <h3>${c.nombre}</h3>
+                            <p class="price">$${c.precio}</p>
+                        </div>
+                    `;
+                    contenedor.appendChild(div);
+                });
+            } catch(e) {
+                contenedor.innerHTML = "<p style='color:#ff6b6b;'>⚠️ Error al conectar al Backend.</p>";
+            }
+        }
+
+        // Llena el selector desplegable de la sección pedidos automáticamente
+        async function cargarOpcionesComidasStrategy() {
+            const select = document.getElementById('select-comida-strategy');
+            select.innerHTML = "<option>Cargando comidas...</option>";
+            try {
+                const r = await fetch('http://localhost:8080/comidas');
+                const comidas = await r.json();
+                select.innerHTML = "";
+                comidas.forEach(c => {
+                    select.innerHTML += `<option value="${c.id}">${c.nombre} ($${c.precio})</option>`;
+                });
+            } catch(e) {
+                select.innerHTML = "<option>Error al cargar menú</option>";
+            }
+        }
+
+        // Lanza la petición del patrón Strategy
+        async function procesarPedidoStrategy() {
+            const idComida = document.getElementById('select-comida-strategy').value;
+            const delivery = document.getElementById('select-delivery').value;
+            const pago = document.getElementById('select-pago').value;
+            try {
+                const url = `http://localhost:8080/comidas/${idComida}/procesar?delivery=${delivery}&pago=${pago}`;
+                const r = await fetch(url);
+                const txt = await r.text();
+                alert("🔮 STRATEGY EJECUTADA EN JAVA:\n\n" + txt);
+            } catch(e) {
+                alert("Error al procesar el patrón Strategy.");
+            }
+        }
+
+        // Carga los clientes en la tabla
+        async function cargarSeccionClientes() {
+            const body = document.getElementById('lista-clientes-body');
+            body.innerHTML = "<tr><td colspan='4'>Buscando en SQLite...</td></tr>";
+            try {
+                const r = await fetch('http://localhost:8080/clientes');
+                const clientes = await r.json();
+                body.innerHTML = "";
+                clientes.forEach(cl => {
+                    body.innerHTML += `
+                        <tr>
+                            <td><strong>${cl.id}</strong></td>
+                            <td>${cl.nombre}</td>
+                            <td>${cl.direccion || 'No especificada'}</td>
+                            <td>${cl.telefono || 'Sin teléfono'}</td>
+                        </tr>`;
+                });
+            } catch(e) {
+                body.innerHTML = "<tr><td colspan='4' style='color:#ff6b6b;'>⚠️ Error al cargar clientes.</td></tr>";
+            }
+        }
+
+        // Arranca cargando el menú por defecto
+        cargarSeccionComidas();
+    </script>
+</body>
+</html>
